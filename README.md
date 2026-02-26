@@ -7,6 +7,8 @@
 ![Status](https://img.shields.io/badge/Status-Produção-brightgreen)
 ![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4)
 
+[![Demo](https://img.shields.io/badge/Demo-toda--makeup.sinowavetech.com.br-blue?style=flat&logo=google-chrome&logoColor=white)](https://toda-makeup.sinowavetech.com.br/)
+
 ---
 
 ## Visão Geral | Overview
