@@ -1,75 +1,79 @@
 # Toda MakeUP
 
-> Full-featured e-commerce platform for cosmetics and beauty products
+> E-commerce completo para cosméticos e produtos de beleza
+>
+> *Full-featured e-commerce platform for cosmetics and beauty products*
 
-![Status](https://img.shields.io/badge/Status-Production-brightgreen)
+![Status](https://img.shields.io/badge/Status-Produção-brightgreen)
 ![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4)
 
 ---
 
-## Overview
+## Visão Geral | Overview
 
-Toda MakeUP is a complete e-commerce platform built from scratch in PHP. It handles the full purchasing lifecycle — from product browsing with advanced filters, through checkout with real-time shipping quotes, to order management and delivery tracking.
+Toda MakeUP é uma plataforma de e-commerce completa construída do zero em PHP. Cobre todo o ciclo de compra — desde a navegação no catálogo com filtros avançados, passando pelo checkout com cálculo de frete em tempo real, até a gestão de pedidos e rastreamento de entrega.
 
-The platform includes a loyalty program, wishlist system, product reviews with moderation, abandoned cart recovery, and a full admin panel with business KPIs.
+A plataforma inclui programa de fidelidade, lista de desejos, avaliações de produtos com moderação, recuperação de carrinho abandonado e um painel administrativo completo com KPIs de negócio.
 
----
-
-## Key Features
-
-**Shopping Experience**
-- Product catalog with filters (category, price range, brand)
-- Real-time stock validation on cart operations
-- Wishlist with persistent storage
-- Product reviews and ratings with admin moderation
-- Dark mode (auto-detects system preference)
-- PWA-ready, fully responsive
-
-**Checkout & Payments**
-- Coupon and discount system
-- Real-time shipping quotes via Melhor Envio API
-- Automated shipping label generation
-- Multiple address management per customer
-
-**Customer Engagement**
-- Loyalty program with 3 tiers (Bronze, Silver, Gold)
-- Abandoned cart detection and recovery
-- Stock notification alerts (back-in-stock emails)
-- Newsletter system
-- WhatsApp notifications via Evolution API
-
-**Admin Panel**
-- Dashboard with real-time KPIs
-- Order management with status workflow
-- Product management with variations (size, color)
-- Customer management and metrics
-- Low stock alerts
-- Email templates for all order lifecycle events
-
-**Email System** (12+ templates)
-- Welcome, order confirmation, payment approved
-- Shipping code, delivery confirmation
-- Password reset, custom messages
-- Admin notifications (new orders, low stock)
+*Toda MakeUP is a complete e-commerce platform built from scratch in PHP. It handles the full purchasing lifecycle — from product browsing with advanced filters, through checkout with real-time shipping quotes, to order management and delivery tracking. The platform includes a loyalty program, wishlist system, product reviews with moderation, abandoned cart recovery, and a full admin panel with business KPIs.*
 
 ---
 
-## Architecture
+## Funcionalidades Principais | Key Features
+
+**Experiência de Compra**
+- Catálogo de produtos com filtros (categoria, faixa de preço, marca)
+- Validação de estoque em tempo real no carrinho
+- Lista de desejos com armazenamento persistente
+- Avaliações e notas de produtos com moderação do admin
+- Dark mode (detecta preferência do sistema automaticamente)
+- PWA-ready, totalmente responsivo
+
+**Checkout & Pagamentos**
+- Sistema de cupons e descontos
+- Cálculo de frete em tempo real via API Melhor Envio
+- Geração automatizada de etiquetas de envio
+- Múltiplos endereços por cliente
+
+**Engajamento do Cliente**
+- Programa de fidelidade com 3 níveis (Bronze, Prata, Ouro)
+- Detecção e recuperação de carrinho abandonado
+- Alertas de notificação de estoque (emails de produto disponível)
+- Sistema de newsletter
+- Notificações via WhatsApp (Evolution API)
+
+**Painel Administrativo**
+- Dashboard com KPIs em tempo real
+- Gestão de pedidos com fluxo de status
+- Gestão de produtos com variações (tamanho, cor)
+- Gestão de clientes e métricas
+- Alertas de estoque baixo
+- Templates de email para todos os eventos do ciclo do pedido
+
+**Sistema de Emails** (12+ templates)
+- Boas-vindas, confirmação de pedido, pagamento aprovado
+- Código de rastreio, confirmação de entrega
+- Redefinição de senha, mensagens personalizadas
+- Notificações admin (novos pedidos, estoque baixo)
+
+---
+
+## Arquitetura | Architecture
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│                  Public Frontend                     │
-│          (PHP Views + Vanilla CSS/JS)                │
-│   Home, Catalog, Cart, Checkout, Account, Contact    │
+│                  Frontend Público                    │
+│          (PHP Views + CSS/JS Vanilla)                │
+│   Home, Catálogo, Carrinho, Checkout, Conta, Contato │
 └──────────────────────┬──────────────────────────────┘
                        │
 ┌──────────────────────▼──────────────────────────────┐
-│                  PHP Backend                          │
+│                  Backend PHP                          │
 │                                                      │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  │
 │  │  Services    │  │Repositories │  │   Views     │  │
-│  │ (Business    │  │  (Data      │  │  (PHP       │  │
-│  │  Logic)      │  │   Access)   │  │ Templates)  │  │
+│  │ (Lógica de  │  │  (Acesso a  │  │ (Templates  │  │
+│  │  Negócio)   │  │   Dados)    │  │    PHP)     │  │
 │  └─────────────┘  └─────────────┘  └─────────────┘  │
 │                                                      │
 │  Services: Auth, Cart, Payment, Shipping, Email,     │
@@ -80,45 +84,47 @@ The platform includes a loyalty program, wishlist system, product reviews with m
 └──────────────────────┬──────────────────────────────┘
                        │
 ┌──────────────────────▼──────────────────────────────┐
-│          Database (MySQL / SQLite)                    │
-│              PDO Singleton Connection                 │
+│          Banco de Dados (MySQL / SQLite)              │
+│              Conexão PDO Singleton                    │
 └─────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────┐
-│               External Integrations                  │
-│  Melhor Envio (shipping) | Evolution API (WhatsApp)  │
+│              Integrações Externas                     │
+│  Melhor Envio (frete) | Evolution API (WhatsApp)     │
 └─────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Tech Stack
+## Stack Tecnológica | Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
+| Camada | Tecnologia |
+|--------|-----------|
 | **Backend** | PHP 8.1+ |
-| **Database** | MySQL 5.7+ (production), SQLite (development) |
-| **ORM** | PDO with Repository Pattern |
-| **Auth** | JWT (custom implementation) |
-| **Shipping** | Melhor Envio API (quotes + labels) |
-| **Notifications** | WhatsApp (Evolution API), Email (SMTP) |
-| **Testing** | Playwright (end-to-end tests) |
-| **Frontend** | Vanilla JavaScript, CSS3 |
-| **Design** | Responsive, PWA-ready, Dark Mode |
+| **Banco de Dados** | MySQL 5.7+ (produção), SQLite (desenvolvimento) |
+| **ORM** | PDO com Repository Pattern |
+| **Autenticação** | JWT (implementação própria) |
+| **Frete** | API Melhor Envio (cotações + etiquetas) |
+| **Notificações** | WhatsApp (Evolution API), Email (SMTP) |
+| **Testes** | Playwright (testes end-to-end) |
+| **Frontend** | JavaScript Vanilla, CSS3 |
+| **Design** | Responsivo, PWA-ready, Dark Mode |
 
 ---
 
-## Project Stats
+## Números do Projeto | Project Stats
 
-| Metric | Value |
-|--------|-------|
-| Total files | 455 |
-| PHP Services | 15 |
-| Data Repositories | 16 |
-| Email templates | 12+ |
-| Views/Pages | 25+ |
-| Development period | Oct 2025 — Feb 2026 |
+| Métrica | Valor |
+|---------|-------|
+| Total de arquivos | 455 |
+| Services PHP | 15 |
+| Repositories | 16 |
+| Templates de email | 12+ |
+| Views/Páginas | 25+ |
+| Período de desenvolvimento | Out 2025 — Fev 2026 |
 
 ---
+
+*Este é um repositório vitrine. O código-fonte está em um repositório privado.*
 
 *This is a showcase repository. The source code is in a private repository.*
